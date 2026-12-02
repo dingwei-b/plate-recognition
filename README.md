@@ -15,6 +15,10 @@ python -m pip install -r requirements.txt
 
 The required YOLOv9 and PARSeq source code is included in `vendor/yolov9` and `vendor/parseq`. Python packages are installed through `requirements.txt`. No TensorFlow or Keras is required.
 
+## DDOT OCR checkpoint
+
+The [DDOT PARSeq-Tiny inference package](ddot_inference/README.md) includes the checkpoint that read 151 of 200 DDOT plates correctly (75.5%). It takes cropped plate images.
+
 ## View results
 
 **On GitHub:** open the [results report](results/README.md) for metrics, test images, and OCR comparisons. Expand each image to see its results.
