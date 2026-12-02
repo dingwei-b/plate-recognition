@@ -1,14 +1,25 @@
 # DDOT PARSeq-Tiny Inference
 
-[Download the inference ZIP](DDOT-PARSeq-Tiny-75.5.zip). It contains the checkpoint, `infer.py`, the PARSeq runtime, and the Python requirements.
-
 The model was fine-tuned for 10 epochs using labels from Qwen with five examples. It correctly read 151 of 200 human-checked DDOT plates (75.5% exact plate-number accuracy).
 
-Use Python 3.10 or 3.11. Unzip the package and run these commands from the extracted folder:
+Use Python 3.10 or 3.11. Clone the repository and run the model on the included public sample crop:
 
 ```bash
-python -m pip install -r requirements.txt
-python infer.py path/to/plate.jpg
+git clone https://github.com/dingwei-b/plate-recognition.git
+cd plate-recognition
+python -m pip install -r ddot_inference/requirements.txt
+python ddot_inference/infer.py data/ocr/crops/test/us_test_001_1.png
 ```
 
-Pass a cropped plate image or a folder of crops. The script runs on CPU by default and prints one JSON result per image. The README inside the ZIP also shows how to load the model from Python.
+Pass your own cropped plate image or a folder of crops in place of the sample path. The script loads the [DDOT weights](parseq-tiny-ddot-75.5.pt) from this folder and uses the PARSeq code under `vendor/parseq`. It runs on CPU by default and prints one JSON result per image. The `plate` field contains the normalized plate number.
+
+To use the model from Python, run this code from the repository root:
+
+```python
+from PIL import Image
+from ddot_inference.infer import Recognizer
+
+reader = Recognizer()
+with Image.open("data/ocr/crops/test/us_test_001_1.png") as image:
+    print(reader.predict([image])[0]["plate"])
+```

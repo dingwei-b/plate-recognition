@@ -1,0 +1,5 @@
+torch==2.7.1
+torchvision==0.22.1
+timm==0.9.16
+Pillow==11.3.0
+PyYAML==6.0.2
